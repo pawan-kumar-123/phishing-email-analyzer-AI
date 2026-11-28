@@ -1,5 +1,6 @@
 # Datasets, trained models, and quarantine outputs
-data/
+data/*
+!data/sources.example.toml
 models/*.joblib
 quarantine/
 

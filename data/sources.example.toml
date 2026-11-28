@@ -1,0 +1,10 @@
+# Copy this file to data/sources.toml (gitignored) and fill in your own
+# dataset URLs, expected SHA-256 hashes, and license notes.
+# Then run: python scripts/download_datasets.py
+
+# [[datasets]]
+# name = "example_dataset"
+# url = "https://example.org/dataset.csv"
+# sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+# format = "csv"  # csv with label,text columns
+# license_note = "Verify dataset license before use"

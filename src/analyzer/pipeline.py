@@ -8,7 +8,8 @@ from typing import Any
 from analyzer.config import AppConfig
 from analyzer.content_analyzer import analyze_content
 from analyzer.header_analyzer import analyze_headers
-from analyzer.models import AnalysisReport, LLMAnalysis, MLPrediction, Verdict
+from analyzer.ml_classifier import load_classifier, predict_phishing
+from analyzer.models import AnalysisReport, LLMAnalysis, Verdict
 from analyzer.parser import parse_eml, parse_raw_text
 from analyzer.quarantine import quarantine_item
 from analyzer.risk_scorer import compute_risk
@@ -37,9 +38,14 @@ def analyze_input(
     url_res = analyze_urls(parsed.links)
     content_res = analyze_content(parsed)
 
-    # ML and LLM layers will be wired in Steps 5 and 6; gracefully unavailable for now.
-    _ = classifier
-    ml_pred = MLPrediction(available=False)
+    active_clf = classifier if classifier is not None else load_classifier(config.model_path)
+    ml_pred = predict_phishing(
+        parsed,
+        active_clf,
+        header=header_res,
+        url=url_res,
+        content=content_res,
+    )
     llm_res = LLMAnalysis(
         available=False,
         skipped_reason="LLM disabled" if not use_llm else "LLM not configured yet",
