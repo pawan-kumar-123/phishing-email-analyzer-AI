@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysis Result — Phishing Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>🛡 Phishing Analyzer</h1>
+  <nav><a href="{{ url_for('index') }}">← Analyze Another</a> · <a href="{{ url_for('quarantine_list') }}">Quarantine</a> · <a href="{{ url_for('health') }}">Health</a></nav>
+</header>
+<main>
+
+{# ── Verdict & Score (shown first per spec) ── #}
+{% set verdict_class = {
+  'safe': 'verdict-safe',
+  'suspicious': 'verdict-suspicious',
+  'quarantine': 'verdict-quarantine'
+}[report.verdict.value] %}
+
+<section class="verdict-block {{ verdict_class }}" aria-label="Verdict">
+  <div class="verdict-label">
+    {% if report.verdict.value == 'safe' %}✅ SAFE
+    {% elif report.verdict.value == 'suspicious' %}⚠️ SUSPICIOUS
+    {% else %}🚨 QUARANTINE
+    {% endif %}
+  </div>
+  <div class="risk-score-wrap">
+    <span class="risk-score">{{ report.risk_score }}</span>
+    <span class="risk-score-label">/ 100 risk score</span>
+  </div>
+  {% if report.quarantine_id %}
+  <p class="quarantine-ref">Quarantine ID: <code>{{ report.quarantine_id }}</code></p>
+  {% endif %}
+</section>
+
+{# ── AI Summary (labelled, shown after verdict) ── #}
+{% if report.ai_summary %}
+<section class="ai-summary" aria-label="AI Summary">
+  <h2>AI Summary <span class="ai-badge">AI-generated, unverified</span></h2>
+  <p>{{ report.ai_summary }}</p>
+</section>
+{% elif report.llm_status and report.llm_status != 'ok' %}
+<section class="ai-summary ai-unavailable" aria-label="AI Summary">
+  <h2>AI Summary</h2>
+  <p class="muted">Not available: {{ report.llm_status }}</p>
+</section>
+{% endif %}
+
+{# ── Reasons ── #}
+{% if report.reasons %}
+<section aria-label="Detection Reasons">
+  <h2>Detection Reasons</h2>
+  <ul class="reasons-list">
+    {% for reason in report.reasons %}
+    <li>{{ reason }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{# ── Metadata ── #}
+<section aria-label="Email Metadata">
+  <h2>Metadata</h2>
+  <table class="meta-table">
+    <tbody>
+    {% if report.metadata.get('subject') %}<tr><th scope="row">Subject</th><td>{{ report.metadata.subject }}</td></tr>{% endif %}
+    {% if report.metadata.get('sender') %}<tr><th scope="row">From</th><td>{{ report.metadata.sender }}</td></tr>{% endif %}
+    {% if report.metadata.get('reply_to') %}<tr><th scope="row">Reply-To</th><td>{{ report.metadata.reply_to }}</td></tr>{% endif %}
+    {% if report.metadata.get('return_path') %}<tr><th scope="row">Return-Path</th><td>{{ report.metadata.return_path }}</td></tr>{% endif %}
+    {% if report.metadata.get('date') %}<tr><th scope="row">Date</th><td>{{ report.metadata.date }}</td></tr>{% endif %}
+    {% if report.metadata.get('input_type') %}<tr><th scope="row">Input type</th><td>{{ report.metadata.input_type }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+  {% if report.metadata.get('subscores') %}
+  <details class="subscores">
+    <summary>Sub-scores</summary>
+    <ul>
+    {% for key, val in report.metadata.subscores.items() %}
+      <li><strong>{{ key }}</strong>: {{ val }}</li>
+    {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  {% if report.metadata.get('attachments') %}
+  <details>
+    <summary>Attachments ({{ report.metadata.attachments|length }}) — metadata only, never opened</summary>
+    <ul>
+    {% for att in report.metadata.attachments %}
+      <li><code>{{ att.filename }}</code> — {{ att.content_type }} ({{ att.size_bytes }} bytes)</li>
+    {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+
+{# ── Extracted Links ── #}
+<section aria-label="Extracted Links">
+  <h2>Extracted Links ({{ report.links|length }})</h2>
+  {% if report.links %}
+  <table class="links-table">
+    <thead><tr><th>URL</th><th>Display text</th><th>Source</th></tr></thead>
+    <tbody>
+    {% for link in report.links %}
+    <tr>
+      <td><code>{{ link.url }}</code></td>
+      <td>{% if link.display_text %}{{ link.display_text }}{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td>{{ link.source }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No links found.</p>
+  {% endif %}
+</section>
+
+</main>
+<footer><p>⚠ Learning tool only — not a production spam filter. <a href="{{ url_for('index') }}">Analyze another →</a></p></footer>
+</body>
+</html>

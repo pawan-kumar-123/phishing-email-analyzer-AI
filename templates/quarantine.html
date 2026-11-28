@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarantine — Phishing Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>🛡 Phishing Analyzer</h1>
+  <nav><a href="{{ url_for('index') }}">← Analyze</a> · <a href="{{ url_for('health') }}">Health</a></nav>
+</header>
+<main>
+<h2>Quarantined Items ({{ items|length }})</h2>
+{% if items %}
+<ul class="quarantine-list">
+{% for item in items %}
+<li class="quarantine-item">
+  <div class="q-header">
+    <span class="verdict-quarantine q-badge">🚨 QUARANTINE</span>
+    <strong>Score: {{ item.risk_score }}/100</strong>
+    <span class="muted q-date">{{ item.created_at }}</span>
+  </div>
+  {% if item.metadata.get('subject') %}
+  <p><strong>Subject:</strong> {{ item.metadata.subject }}</p>
+  {% endif %}
+  {% if item.metadata.get('sender') %}
+  <p><strong>From:</strong> {{ item.metadata.sender }}</p>
+  {% endif %}
+  {% if item.reasons %}
+  <ul class="reasons-list">
+    {% for r in item.reasons %}<li>{{ r }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <details>
+    <summary>ID: <code>{{ item.id }}</code></summary>
+    <form method="POST" action="{{ url_for('quarantine_delete', item_id=item.id) }}"
+          onsubmit="return confirm('Delete this quarantined item?');">
+      <button type="submit" class="btn-danger">Delete</button>
+    </form>
+  </details>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="muted">No quarantined items.</p>
+{% endif %}
+</main>
+<footer><p>⚠ Learning tool only — not a production spam filter.</p></footer>
+</body>
+</html>

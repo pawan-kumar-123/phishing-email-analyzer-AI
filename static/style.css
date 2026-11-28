@@ -1,0 +1,196 @@
+/* ── Phishing Analyzer — offline CSS, no external assets ── */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --safe: #1a7f37;
+  --safe-bg: #dafbe1;
+  --suspicious: #9a6700;
+  --suspicious-bg: #fff8c5;
+  --quarantine: #cf222e;
+  --quarantine-bg: #ffebe9;
+  --accent: #0969da;
+  --accent-hover: #0550ae;
+  --radius: 8px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --safe: #3fb950;
+    --safe-bg: #122b22;
+    --suspicious: #d29922;
+    --suspicious-bg: #2d2200;
+    --quarantine: #f85149;
+    --quarantine-bg: #3d0c0a;
+    --accent: #58a6ff;
+    --accent-hover: #79c0ff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+}
+header h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: .2rem; }
+header .tagline { font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
+header nav { font-size: .9rem; }
+header nav a { color: var(--accent); text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+main {
+  flex: 1;
+  max-width: 820px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: .75rem 1rem;
+  font-size: .82rem;
+  color: var(--muted);
+}
+/* ── Forms ── */
+fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+legend { font-weight: 600; padding: 0 .5rem; }
+.field { margin-top: 1rem; }
+.field label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .35rem; }
+.field input[type="file"], .field textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .6rem .75rem;
+  font-family: inherit;
+  font-size: .9rem;
+}
+.field textarea { resize: vertical; min-height: 180px; font-family: "SF Mono", "Cascadia Code", monospace; }
+.field-sep { text-align: center; color: var(--muted); margin: 1rem 0 0; font-size: .9rem; }
+.btn-primary {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: .6rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-danger {
+  padding: .4rem 1rem;
+  background: var(--quarantine);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: .85rem;
+  margin-top: .5rem;
+}
+/* ── Alerts ── */
+.alert { border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: 1rem; font-weight: 500; }
+.alert-error { background: var(--quarantine-bg); color: var(--quarantine); border: 1px solid var(--quarantine); }
+/* ── Verdict block ── */
+.verdict-block {
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  border: 2px solid;
+}
+.verdict-safe { background: var(--safe-bg); border-color: var(--safe); color: var(--safe); }
+.verdict-suspicious { background: var(--suspicious-bg); border-color: var(--suspicious); color: var(--suspicious); }
+.verdict-quarantine { background: var(--quarantine-bg); border-color: var(--quarantine); color: var(--quarantine); }
+.verdict-label { font-size: 1.5rem; font-weight: 800; letter-spacing: .03em; }
+.risk-score-wrap { display: flex; align-items: baseline; gap: .4rem; }
+.risk-score { font-size: 3rem; font-weight: 800; line-height: 1; }
+.risk-score-label { font-size: 1rem; opacity: .8; }
+.quarantine-ref { font-size: .82rem; opacity: .75; width: 100%; margin-top: -.5rem; }
+/* ── AI Summary ── */
+.ai-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.ai-summary h2 { font-size: 1rem; display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+.ai-badge {
+  font-size: .72rem;
+  font-weight: 600;
+  background: var(--suspicious-bg);
+  color: var(--suspicious);
+  border: 1px solid var(--suspicious);
+  border-radius: 999px;
+  padding: .15rem .55rem;
+}
+.ai-unavailable { opacity: .7; }
+/* ── Sections ── */
+main > section { margin-bottom: 1.75rem; }
+main > section h2 { font-size: 1.1rem; margin-bottom: .75rem; border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+/* ── Tables ── */
+.meta-table, .links-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+.meta-table th, .meta-table td, .links-table th, .links-table td {
+  border: 1px solid var(--border);
+  padding: .45rem .75rem;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+.meta-table th { width: 130px; background: var(--bg); font-weight: 600; }
+.links-table th { background: var(--bg); font-weight: 600; }
+/* ── Reasons ── */
+.reasons-list { padding-left: 1.25rem; font-size: .9rem; }
+.reasons-list li { margin-bottom: .3rem; }
+/* ── Details/Summary ── */
+details { margin-top: .75rem; }
+summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+details .subscores ul, details ul { margin-top: .5rem; padding-left: 1.25rem; font-size: .88rem; }
+/* ── Quarantine list ── */
+.quarantine-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.quarantine-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.q-header { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.q-badge { font-size: .82rem; font-weight: 700; padding: .2rem .6rem; border-radius: 4px; }
+.q-date { font-size: .82rem; }
+/* ── Utilities ── */
+.muted { color: var(--muted); }
+code { font-family: "SF Mono", "Cascadia Code", monospace; font-size: .85em; }
+@media (max-width: 600px) {
+  main { padding: 0 1rem; }
+  header { padding: .75rem 1rem; }
+  .verdict-block { padding: 1rem; }
+  .risk-score { font-size: 2rem; }
+}
