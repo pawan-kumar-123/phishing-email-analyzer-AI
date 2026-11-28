@@ -8,6 +8,7 @@ from typing import Any
 from analyzer.config import AppConfig
 from analyzer.content_analyzer import analyze_content
 from analyzer.header_analyzer import analyze_headers
+from analyzer.llm_analyzer import analyze_with_llm
 from analyzer.ml_classifier import load_classifier, predict_phishing
 from analyzer.models import AnalysisReport, LLMAnalysis, Verdict
 from analyzer.parser import parse_eml, parse_raw_text
@@ -46,9 +47,10 @@ def analyze_input(
         url=url_res,
         content=content_res,
     )
-    llm_res = LLMAnalysis(
-        available=False,
-        skipped_reason="LLM disabled" if not use_llm else "LLM not configured yet",
+    llm_res = (
+        analyze_with_llm(parsed, config)
+        if use_llm
+        else LLMAnalysis(available=False, skipped_reason="LLM disabled")
     )
 
     score, verdict, reasons = compute_risk(
