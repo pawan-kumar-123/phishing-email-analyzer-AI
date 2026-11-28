@@ -6,6 +6,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 
 @dataclass(frozen=True, slots=True)
 class AppConfig:
@@ -13,6 +15,7 @@ class AppConfig:
 
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.2:3b"
+    ollama_model_env: str | None = None
     ollama_timeout_sec: int = 15
     max_input_bytes: int = 2_097_152
     quarantine_dir: Path = Path("quarantine")
@@ -37,9 +40,12 @@ def _parse_int(name: str, default: int, *, minimum: int = 1) -> int:
 
 
 def load_config() -> AppConfig:
-    """Load and validate configuration from environment variables."""
+    """Load and validate configuration from .env and environment variables."""
+    load_dotenv(override=False)
     ollama_url = os.environ.get("OLLAMA_URL", "http://localhost:11434").strip().rstrip("/")
-    ollama_model = os.environ.get("OLLAMA_MODEL", "llama3.2:3b").strip() or "llama3.2:3b"
+    raw_model_env = os.environ.get("OLLAMA_MODEL", "").strip()
+    ollama_model_env = raw_model_env or None
+    ollama_model = raw_model_env or "llama3.2:3b"
     ollama_timeout_sec = _parse_int("OLLAMA_TIMEOUT_SEC", 15, minimum=1)
     max_input_bytes = _parse_int("MAX_INPUT_BYTES", 2_097_152, minimum=1024)
     quarantine_dir = Path(os.environ.get("QUARANTINE_DIR", "quarantine").strip() or "quarantine")
@@ -63,6 +69,7 @@ def load_config() -> AppConfig:
     return AppConfig(
         ollama_url=ollama_url,
         ollama_model=ollama_model,
+        ollama_model_env=ollama_model_env,
         ollama_timeout_sec=ollama_timeout_sec,
         max_input_bytes=max_input_bytes,
         quarantine_dir=quarantine_dir,
