@@ -1,0 +1,5 @@
+ALERT: Your bank account has been locked due to suspicious login from an unknown device.
+To restore access immediately, verify your identity and enter your OTP at:
+https://bit.ly/3bankverify99
+If you do not act within 2 hours your account will be permanently suspended.
+- Security Team

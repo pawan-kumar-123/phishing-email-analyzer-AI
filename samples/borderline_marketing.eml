@@ -1,0 +1,19 @@
+From: Deals Team <deals@shop-offers.example.test>
+Reply-To: deals@shop-offers.example.test
+Authentication-Results: mx.example.test; spf=pass; dkim=pass
+Message-ID: <deals-002@shop-offers.example.test>
+Date: Mon, 01 Jan 2024 09:00:00 +0000
+Subject: Limited-time offer: 50% off your next order
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi there,
+
+For a limited time, get 50% off your next purchase. Use code SAVE50 at checkout.
+
+Offer expires tonight at midnight. Visit https://bit.ly/3shop-promo to redeem.
+
+Unsubscribe: https://shop-offers.example.test/unsubscribe
+
+Thanks,
+The Deals Team

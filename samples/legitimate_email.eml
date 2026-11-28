@@ -1,0 +1,22 @@
+From: Engineering Team <eng@example.org>
+Reply-To: eng@example.org
+Return-Path: <eng@example.org>
+Authentication-Results: mx.example.org; spf=pass; dkim=pass; dmarc=pass
+Message-ID: <sprint-003@example.org>
+Date: Mon, 01 Jan 2024 10:00:00 +0000
+Subject: Sprint 42 planning notes
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi team,
+
+Quick recap of today's planning session:
+
+- Sprint 42 starts Wednesday
+- Retrospective at 4 pm on Friday
+- Notes in the shared wiki: https://wiki.example.org/sprints/42
+
+Please add your capacity by EOD Tuesday.
+
+Cheers,
+Alice

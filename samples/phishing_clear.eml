@@ -1,0 +1,18 @@
+From: PayPal Security <alerts@ev1l-paypa1.tk>
+Reply-To: steal@collector.xyz
+Return-Path: <bounce@ev1l-paypa1.tk>
+Authentication-Results: mx.local; spf=fail; dkim=fail; dmarc=fail
+Message-ID: <fake-id-001@ev1l-paypa1.tk>
+Date: Mon, 01 Jan 2024 08:00:00 +0000
+Subject: =?utf-8?Q?URGENT=3A_Your_PayPal_account_has_been_suspended?=
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Dear Customer,</p>
+<p>Your account has been <strong>suspended</strong> due to unauthorized activity.
+You must <a href="http://192.0.2.10/paypal-verify/login">verify your account</a>
+immediately or it will be permanently closed within 24 hours.</p>
+<p>Enter your password, credit card, and OTP at the link above.</p>
+<p>Act now — this is your final warning.</p>
+</body></html>
